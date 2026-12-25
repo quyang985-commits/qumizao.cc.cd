@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#69c9ed"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="快乐英语">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css"><title>Happy English 快乐英语乐园</title>
+</head>
+<body>
+<div class="app">
+<header class="hero"><div class="hero-top"><div><div class="eyebrow">WELCOME TO</div><h1>Happy English! 🌈</h1><p>快乐英语乐园 · 每天开心学一点</p></div><div class="mascot">🦁</div></div>
+<div class="stats"><div><small>我的星星</small><strong>⭐ <span id="stars">0</span></strong></div><div><small>今天学会</small><strong><span id="learned">0</span> 个单词</strong></div><div><small>闯关奖杯</small><strong>🏆 <span id="trophies">0</span></strong></div></div></header>
+<nav class="tabs"><button class="tab active" data-view="home">🏠 首页</button><button class="tab" data-view="letters">🔤 字母</button><button class="tab" data-view="animals">🐾 动物</button><button class="tab" data-view="fruits">🍎 水果</button><button class="tab" data-view="games">🎮 闯关</button></nav>
+<main>
+<section id="home" class="view"><h2>你好，小小英语家！ 👋</h2><p class="sub">今天想去哪里冒险呢？</p><div class="home-grid">
+<button class="feature blue" data-open="letters"><span>🔤</span><b>字母岛</b><small>认识26个字母</small></button><button class="feature peach" data-open="animals"><span>🦁</span><b>动物王国</b><small>听声音，认动物</small></button><button class="feature green" data-open="fruits"><span>🍓</span><b>水果乐园</b><small>认识美味水果</small></button><button class="feature purple" data-open="games"><span>🏆</span><b>闯关大冒险</b><small>玩游戏，赢星星</small></button></div>
+<div class="daily"><div class="daily-icon">🎁</div><div><b>今日小任务</b><p>学习3个单词，再挑战一关！</p></div><button class="pill" data-open="games">出发</button></div><p class="tip">💡 小提示：每天玩 5～10 分钟就很好，答错也没关系，再试一次！</p></section>
+<section id="letters" class="view hidden"><h2>🔤 字母岛</h2><p class="sub">点一点字母，听听它的名字和例词。</p><div id="letter-grid" class="letter-grid"></div><div id="letter-card" class="study-card"></div></section>
+<section id="animals" class="view hidden"><h2>🐾 动物王国</h2><p class="sub">点击动物卡片，听英语单词。</p><div id="animal-grid" class="word-grid"></div></section>
+<section id="fruits" class="view hidden"><h2>🍎 水果乐园</h2><p class="sub">认识水果，听英语，记单词！</p><div id="fruit-grid" class="word-grid"></div></section>
+<section id="games" class="view hidden"><h2>🎮 闯关大冒险</h2><p class="sub">完成小游戏，收集星星和奖杯！</p><div class="game-map"><button class="level unlocked" data-game="animals"><span>🐯</span><b>动物找朋友</b><small>听单词，找动物</small><em>开始挑战 →</em></button><button class="level unlocked" data-game="fruits"><span>🍉</span><b>水果大冒险</b><small>听单词，摘水果</small><em>开始挑战 →</em></button><button class="level unlocked" data-game="letters"><span>🔤</span><b>字母寻宝</b><small>听发音，找字母</small><em>开始挑战 →</em></button><button class="level unlocked" data-game="mix"><span>🚀</span><b>星星大挑战</b><small>综合听力小测验</small><em>开始挑战 →</em></button></div><div id="quiz" class="quiz hidden"></div></section>
+</main><footer>🌈 Happy English · 快乐学习 · 每天进步一点点</footer></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div><script src="app.js"></script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body></html>
