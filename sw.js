@@ -1,1 +1,44 @@
-const CACHE='happy-english-v1';const FILES=['./','./index.html','./style.css','./app.js','./manifest.webmanifest'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res}).catch(()=>caches.match('./index.html'))))});
+const CACHE = 'happy-english-v2';
+const ASSETS = [
+  './', './app.js', './style.css', './manifest.webmanifest',
+  './icons/icon-192.png', './icons/icon-512.png'
+];
+const urls = new Set(ASSETS.map(path => new URL(path, self.registration.scope).href));
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    await caches.delete('happy-english-v1');
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (request.mode === 'navigate') {
+    url.search = '';
+    if (url.href === new URL('./index.html', self.registration.scope).href) {
+      url.pathname = new URL(self.registration.scope).pathname;
+    }
+  }
+  if (!urls.has(url.href)) return;
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
+      if (response.ok && !response.redirected && !url.search && !new URL(request.url).search) {
+        const cache = await caches.open(CACHE);
+        await cache.put(url.href, response.clone()).catch(() => {});
+      }
+      return response;
+    } catch (error) {
+      const saved = await caches.match(url.href, {cacheName: CACHE});
+      if (saved) return saved;
+      throw error;
+    }
+  })());
+});
